@@ -4,6 +4,7 @@ def minMaxAvg (numbers: list[int])->dict[str, int]:
     that is dictionary with three pairs if list isn't empty and with no pairs otherwise
     additional requirement: to use function "reduce" (from functools import reduce)
     """
+    return {}
 def get_occurrences_counts(strings: list[str])->list[str]:
     """
     returns list of ordered strings
@@ -14,6 +15,7 @@ def get_occurrences_counts(strings: list[str])->list[str]:
       example: input list is ["lmn", "vs", "y", "y", "ab", "a", "lmn", "lmn"]
       the output list is ["lmn=>3", "y=>2", "a=>1", "ab=>1", "vs=>1"]
     """
+    return []
 def get_counts_strings(strings: list[str]) -> dict[int, list[str]] :
     """
     returns dictionary with an occurrence count as a key and sorted list of
@@ -21,6 +23,7 @@ def get_counts_strings(strings: list[str]) -> dict[int, list[str]] :
     example:  input list is ["lmn", "vs", "y", "y", "ab", "a", "lmn", "lmn"],
     output dict is {3:["lmn"], 2:["y"], 1:["a","ab","vs"]} 
     """ 
+    return {}
 def update_with_first_removing[K, V](cache: dict[K, V], entry: tuple[K, V], limit: int)->None:
     """
     if "cache" dictionary already has a key-value pair with first item of a given "entry" as the key

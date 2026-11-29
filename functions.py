@@ -44,7 +44,11 @@ def get_counts_strings(strings: list[str]) -> dict[int, list[str]] :
     example:  input list is ["lmn", "vs", "y", "y", "ab", "a", "lmn", "lmn"],
     output dict is {3:["lmn"], 2:["y"], 1:["a","ab","vs"]} 
     """ 
-    return "not implemented" # type: ignore
+    occurrency_tuples = __get_sorted_occurrency_tuples(strings)
+    result: dict[int, list[str]] = {}
+    for t in occurrency_tuples:
+        result.setdefault(t[1], []).append(t[0])
+    return result
 def update_with_first_removing[K, V](cache: dict[K, V], entry: tuple[K, V], limit: int)->None:
     """
     if "cache" dictionary already has a key-value pair with first item of a given "entry" as the key

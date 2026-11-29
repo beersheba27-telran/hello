@@ -1,6 +1,16 @@
 from functools import reduce
 
-
+def __get_occurrences_dict(strings: list[str])->dict[str,int]:
+    result: dict[str, int] = {}
+    for string in strings:
+        count = result.get(string, 0)
+        result.update({string: count + 1})
+    return result 
+def __get_sorted_occurrency_tuples(strings: list[str]) ->list[tuple[str, int]] :
+    occurences_dict: dict[str, int] = __get_occurrences_dict(strings)
+    result: list[tuple[str, int]] = sorted(list(occurences_dict.items()),\
+                                key=lambda a: (-a[1], a[0]))
+    return result
 def minMaxAvg (numbers: list[int])->dict[str, int]:
     """
     returns dictionary with minimal, maximal and rounded to int avg values
@@ -24,7 +34,9 @@ def get_occurrences_counts(strings: list[str])->list[str]:
       example: input list is ["lmn", "vs", "y", "y", "ab", "a", "lmn", "lmn"]
       the output list is ["lmn=>3", "y=>2", "a=>1", "ab=>1", "vs=>1"]
     """
-    return "not implemented" # type: ignore
+    occurrency_tuples = __get_sorted_occurrency_tuples(strings)
+    result = [f"{t[0]}=>{t[1]}" for t in occurrency_tuples]
+    return result
 def get_counts_strings(strings: list[str]) -> dict[int, list[str]] :
     """
     returns dictionary with an occurrence count as a key and sorted list of

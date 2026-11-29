@@ -1,5 +1,5 @@
 from functools import reduce
-
+from itertools import islice
 def __get_occurrences_dict(strings: list[str])->dict[str,int]:
     result: dict[str, int] = {}
     for string in strings:
@@ -59,5 +59,9 @@ def update_with_first_removing[K, V](cache: dict[K, V], entry: tuple[K, V], limi
     and cache will be {"a":40, "b":20, "c":30}; update_with_first_removing(cache, ("d", 40),3) will add new pair,but
     remove the first one, so cache will be { "b":20, "c":30, "d":40}
     """ 
-    return "not implemented" # type: ignore       
+    cache.update({entry[0]: entry[1]})
+    if len(cache) > limit:
+        del cache[list(islice(cache,1))[0]]
+           
+
   

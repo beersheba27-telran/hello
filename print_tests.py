@@ -19,13 +19,18 @@ print_test(f"get occurrences of the list {occ_input}", exp_occ_output,\
 print_test(f"get dictionary of counts with assotiated\
  list of strings for input: {occ_input}", exp_count_str_output,\
                   get_counts_strings(occ_input) )
-
-print_test(f"add new entry into cache {cache}\
+cache1 = cache.copy()
+update_with_first_removing(cache,("c", 30), 3 )
+print_test(f"add new entry into cache {cache1}\
  with no exeeding limit {cache_lim}",exp_cache_add_c,\
-      update_with_first_removing(cache,("c",30),cache_lim))
-print_test(f"update existing entry of cache {cache}", exp_cache_update_a,\
- update_with_first_removing(cache,("c",30),cache_lim))
-print_test(f"add new entry into cache {cache}\
- with exeeding limit {cache_lim}",exp_cache_add_c,\
-      update_with_first_removing(cache,("d",40),cache_lim))
+      cache)
+cache1 = cache.copy()
+update_with_first_removing(cache, ("a",40), cache_lim)
+print_test(f"update existing entry of cache {cache1}", exp_cache_update_a,\
+ cache)
+cache1 = cache.copy()
+update_with_first_removing(cache, ("d",40), cache_lim)
+print_test(f"add new entry into cache {cache1}\
+ with exeeding limit {cache_lim}",exp_cache_add_d,\
+      cache)
 print_results()

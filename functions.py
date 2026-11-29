@@ -7,7 +7,13 @@ def minMaxAvg (numbers: list[int])->dict[str, int]:
     that is dictionary with three pairs if list isn't empty and with no pairs otherwise
     additional requirement: to use function "reduce" (from functools import reduce)
     """
-    return "not implemented" # type: ignore
+    result: dict[str, int] = {}
+    if len(numbers) > 0:
+        initial: dict[str, int] = {"min":numbers[0], "max":numbers[0], "avg":0}
+        result = reduce( lambda a,c: {"min": min(a["min"],c), "max": max(a["max"],c),\
+            "avg": a["avg"] + c}, numbers, initial)
+        result["avg"] = int(result["avg"]/len(numbers) + 0.5)
+    return result     
 def get_occurrences_counts(strings: list[str])->list[str]:
     """
     returns list of ordered strings

@@ -1,3 +1,6 @@
+from functools import reduce
+
+
 MIN_CODE = 32
 MAX_CODE = 126
 RANGE_LENGTH = MAX_CODE + 1 - MIN_CODE
@@ -5,10 +8,8 @@ RANGE_LENGTH = MAX_CODE + 1 - MIN_CODE
 def __code_norm(code: int, shift: int)->int:
     return (code + shift - MIN_CODE) % RANGE_LENGTH + MIN_CODE
 def __shifting(text: str, shift: int, is_unshift: bool)->str:
-    data: bytes = text.encode()
     if is_unshift: shift = -shift
-    codes = [__code_norm(code, shift) for code in data]
-    return bytes(codes).decode()
+    return reduce(lambda a,c: a + chr(__code_norm(ord(c), shift)),text, "" )
 
 def cipher_shift(plain_text: str, shift: int)->str:
     """

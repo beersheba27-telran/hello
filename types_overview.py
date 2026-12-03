@@ -1,11 +1,7 @@
-hello: str = "hello"
-hello_1: str = hello
-print(hello is hello_1)#True
-hello += "abc"
-print(hello is hello_1)#False
-stars: str = "**" * 20
-print(stars) # 40 asterics 
-numbers = [1,2,3,4,56]
-print("<br>".join([str(num) for num in numbers]))
-# print(hello_1.index("2")) ValueError
-print(hello_1.index("l")) #2
+from itertools import batched
+string: str = "123456789abc"
+groups = list(batched(string, 5))
+print(groups) #[('1', '2', '3', '4', '5'), ('6', '7', '8', '9', 'a'), ('b', 'c')]
+substrings = ["".join(g) for g in groups]
+print (substrings) #['12345', '6789a', 'bc']
+

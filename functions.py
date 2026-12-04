@@ -1,3 +1,62 @@
+from functools import reduce
+from itertools import batched
+
+
+ascii_printable: str = "".join([chr(code) for code in range(32, 127)])
+part_percent = 5
+def __get_digit_number(symbol: str, key: str)->int:
+    return key.index(symbol)
+def __get_digit_symbol(digit: int, key: str)->str:
+    return key[digit]
+def __num_to_str(number: int, key: str)->str:
+    number = abs(number)
+    result = "" if number else __get_digit_symbol(0, key)
+    while number > 0:
+        number, digit = divmod(number,len(key))
+        result = __get_digit_symbol(digit, key) + result
+    return result    
+
+def __str_to_num(string: str, key: str)->int:
+    result = reduce(lambda a, c: a * len(key) +\
+                     __get_digit_number(c, key), string, 0) 
+    return result 
+  
+def __get_list_parts(text: str)->list[str]:
+    part_length = part_percent * len(text) // 100
+    parts: list[list[str]] = [list(p) for p in batched(text, part_length)] # list of mutable parts for updating
+    if parts[0][0] == ' ':
+        first_xxx_part=['x']*3 #xxx
+        i = 0
+        while i < len(parts[0]) and parts[0][i] == ' ':
+            first_xxx_part.append(' ')
+            i += 1
+        del parts[0][0:i] 
+        parts.insert(0, first_xxx_part) 
+    for i in range(1, len(parts)):
+        if parts[i][0] == ' ':
+            j = 0
+            while j < len(parts[i]) and parts[i][j] == ' ':
+                parts[i - 1].append(' ')
+                j += 1
+            del parts[i][0:j]    
+
+    parts[:] = [part for part in parts if part]
+
+    result = ["".join(part) for part in parts]
+    return result
+def __get_list_numbers(text: str, key: str)->list[int]:
+    list_parts = __get_list_parts(text)
+    result = [__str_to_num(part, key) for part in list_parts]
+    return result
+def __get_list_ciphers(numbers: list[int], key: str)->list[str]:
+    result = [__num_to_str(num, key) for num in numbers]
+    return result
+def __decipher_list_ciphers(list_ciphers: list[str], key:str)->list[int]:
+    result: list[int] = [__str_to_num(cipher, key) for cipher in list_ciphers]
+    return result
+def __decode_list_parts(code_numbers: list[int], key: str) -> list[str]:
+    result: list[str] = [__num_to_str(code, key) for code in code_numbers]
+    return result
 def cipher_text(plain_text: str, key:str)->list[str]:
     """
     'plain_text' - being ciphered text containing only printable ASCII symbols
@@ -17,7 +76,9 @@ def cipher_text(plain_text: str, key:str)->list[str]:
     to symbols of 'key'
     - list of such strings is returned (So far we cannot get from the list string as cipher text)  
     """
-    return []
+    code_numbers = __get_list_numbers(plain_text, ascii_printable)
+    result = __get_list_ciphers(code_numbers, key)
+    return result
 def decipher_list_text(list_text: list[str], key: str) -> str:
     """
     'list_text' - list of the strings presenting ciphered text from 'cipher_text'
@@ -28,4 +89,9 @@ def decipher_list_text(list_text: list[str], key: str) -> str:
     - convert list of the numbers to list of the strings by 95-th numeral system 
     - get plain text by joining list of the strings and return it
     """ 
-    return "" 
+    numbers: list[int] = __decipher_list_ciphers(list_text, key)
+    parts: list[str] = __decode_list_parts(numbers, ascii_printable)
+    if parts[0].startswith("xxx"):
+        parts[0] = parts[0][3:]
+    result: str = "".join(parts)
+    return result

@@ -1,6 +1,6 @@
 from unittest_print import print_results, print_test
 from functions import cipher_text, decipher_list_text
-key = "lmn1$*/a9^%()"
+key = "lmn1$*/a9^%()+-xyz"
 text = "  Python is a popular programming language known for clear, readable code.\
 Programs combine instructions, functions,and reusable modules.\
  The standard library offers many features,and community packages add much more.\

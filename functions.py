@@ -4,6 +4,28 @@ from itertools import batched
 
 ascii_printable: str = "".join([chr(code) for code in range(32, 127)])
 part_percent = 5
+def __get_parts_as_substrings(list_parts_as_lists: list[list[str]])->list[str]:
+    result = ["".join(part) for part in list_parts_as_lists]
+    return result
+
+def __remove_empty_parts(parts: list[list[str]])->None:
+    parts[:] = [part for part in parts if parts]
+def __move_leading_spaces(from_: list[str], to_: list[str])->None:
+    i = 0
+    while i < len(from_) and from_[i] == ' ':
+        to_.append(' ')
+        i += 1
+    del from_[0:i] 
+def __move_leading_space_to_previous_parts(parts: list[list[str]])->None:
+    if parts[0][0] == ' ':
+        first_xxx_part=['x']*3 #xxx
+        __move_leading_spaces(parts[0],first_xxx_part)
+        parts.insert(0, first_xxx_part) 
+    for i in range(1, len(parts)):
+        if parts[i][0] == ' ':
+            __move_leading_spaces(parts[i], parts[i - 1])   
+
+       
 def __get_digit_number(symbol: str, key: str)->int:
     return key.index(symbol)
 def __get_digit_symbol(digit: int, key: str)->str:
@@ -24,25 +46,9 @@ def __str_to_num(string: str, key: str)->int:
 def __get_list_parts(text: str)->list[str]:
     part_length = part_percent * len(text) // 100
     parts: list[list[str]] = [list(p) for p in batched(text, part_length)] # list of mutable parts for updating
-    if parts[0][0] == ' ':
-        first_xxx_part=['x']*3 #xxx
-        i = 0
-        while i < len(parts[0]) and parts[0][i] == ' ':
-            first_xxx_part.append(' ')
-            i += 1
-        del parts[0][0:i] 
-        parts.insert(0, first_xxx_part) 
-    for i in range(1, len(parts)):
-        if parts[i][0] == ' ':
-            j = 0
-            while j < len(parts[i]) and parts[i][j] == ' ':
-                parts[i - 1].append(' ')
-                j += 1
-            del parts[i][0:j]    
-
-    parts[:] = [part for part in parts if part]
-
-    result = ["".join(part) for part in parts]
+    __move_leading_space_to_previous_parts(parts)
+    __remove_empty_parts(parts)
+    result = __get_parts_as_substrings(parts)
     return result
 def __get_list_numbers(text: str, key: str)->list[int]:
     list_parts = __get_list_parts(text)
@@ -91,7 +97,6 @@ def decipher_list_text(list_text: list[str], key: str) -> str:
     """ 
     numbers: list[int] = __decipher_list_ciphers(list_text, key)
     parts: list[str] = __decode_list_parts(numbers, ascii_printable)
-    if parts[0].startswith("xxx"):
-        parts[0] = parts[0][3:]
+    parts[0] = parts[0].removeprefix("xxx")
     result: str = "".join(parts)
     return result

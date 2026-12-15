@@ -1,17 +1,23 @@
 import re
-def is_java_name(name:str)->bool:
-    pattern = r"[a-zA-Z_][$\w]*|\$[$\w]+"
-    return re.fullmatch(pattern, name) is not None
+def is_0_300_number(number:str)->bool:
+   """
+   checks whether number-string input matches
+   number from 0 to 300
 
-# tests
-print(is_java_name("a$2"))#True
-print(is_java_name("a__"))#True
-print(is_java_name("_a$2"))#True
-print(is_java_name("_2"))#True
-print(is_java_name("$$"))#True
-print(is_java_name("a"))#True
-print(is_java_name("$"))#False
-print(is_java_name("1ab"))#False
-print(is_java_name("a b"))#False
+   """
+   pattern = r"0|300|[12]\d?\d?|3\d?"
+   return re.fullmatch(pattern, number) is not None
+
+print(is_0_300_number("0"))#True
+print(is_0_300_number("300"))#True
+print(is_0_300_number("1"))#True
+print(is_0_300_number("2"))#True
+print(is_0_300_number("199"))#True
+print(is_0_300_number("23"))#True
+print(is_0_300_number("239"))#True
+print(is_0_300_number("030"))#False
+print(is_0_300_number("330"))#False
+print(is_0_300_number("1 01"))#False
+
 
 

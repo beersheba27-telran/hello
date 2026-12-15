@@ -1,4 +1,9 @@
 import re
-text = "ab ababab abc"
-print(re.findall(r"(ab){3}", text))#['ab']
-print(re.findall(r"(ab){1}", text))#['ab', 'ab', 'ab', 'ab', 'ab']
+def is_python_name(name: str)->bool:
+    pattern: str = r"[a-zA-Z_]\w*"
+    return re.fullmatch(pattern, name) is not None
+
+print(is_python_name("abcS_123"))#True
+print(is_python_name("123_abcS"))#False
+
+   

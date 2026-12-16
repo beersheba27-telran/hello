@@ -5,7 +5,7 @@ def ip_octet_pattern()->str:
     returns pattern-regex for checking match of IPv4 octet
     number from 0 to 255
     """
-    return ''
+    return r"25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d"
 def is_ip_octet(ip_octet:str)->bool:
     return re.fullmatch(ip_octet_pattern(), ip_octet) is not None
 def ipv4_pattern() -> str:
@@ -17,7 +17,8 @@ def ipv4_pattern() -> str:
     255.255.255.0
     100.199.0.0
     """
-    return ''
+    octet_pattern = ip_octet_pattern()
+    return rf"({octet_pattern})(\.({octet_pattern})){{3}}"
 def is_ipv4(ip_address:str)->bool:
     return re.fullmatch(ipv4_pattern(),ip_address) is not None
 def mobile_israel_pattern() ->str:
@@ -36,6 +37,6 @@ def mobile_israel_pattern() ->str:
     0597334455
 
     """
-    return ''
+    return r'(\+972-|0)5\d-?\d{7}'
 def is_mobile_israel(phone_number: str)->bool:
     return re.fullmatch(mobile_israel_pattern(),phone_number) is not None

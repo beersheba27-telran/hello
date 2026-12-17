@@ -1,10 +1,9 @@
 import re
-expr = "10+20/5*4*2-8"
-pattern_number = r"\d+"
-pattern_operator = r"[*+/-]"
+exprs = ["10+20/5*4*2-8"]*10
+pattern_number = re.compile(r"\d+")
+exprs_float =\
+ [pattern_number.sub(lambda m: f"{m.group()}.0", expr) for expr in exprs ]
 
-expr_X = re.sub(pattern_number, "X", expr)
-print(expr_X)
-expr_float = re.sub(pattern_number, lambda m: f"{m.group()}.0", expr )
-print(expr_float)
+print(exprs_float[-1])
+
     

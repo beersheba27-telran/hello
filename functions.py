@@ -18,7 +18,7 @@ def ipv4_pattern() -> str:
     100.199.0.0
     """
     octet_pattern = ip_octet_pattern()
-    return rf"({octet_pattern})(\.({octet_pattern})){{3}}"
+    return rf"(?:{octet_pattern})(?:\.(?:{octet_pattern})){{3}}"
 def is_ipv4(ip_address:str)->bool:
     return re.fullmatch(ipv4_pattern(),ip_address) is not None
 def mobile_israel_pattern() ->str:

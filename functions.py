@@ -1,3 +1,35 @@
+def __open_parentheses_spaces()->str:
+    """
+    pattern for open parentheses and spaces
+    before, after and between parentheses there may be spaces
+    """
+    return r"(?:(?:\s*\(*)+\s*)"
+def __close_parentheses_spaces()->str:
+    """
+        pattern for close parentheses and spaces
+        before, after and between parentheses there may be spaces
+        """
+    return r"(?:(?:\s*\)*)+\s*)"
+
+def __python_name()->str:
+    """
+    returns regex pattern for Python name
+    """
+    return r"[A-Za-z_]\w*"
+def __python_number()->str:
+    """
+    returns regex pattern for Python number
+    """
+    return r"\d+(?:\.\d+)?"
+def operand_pattern() -> str:
+    py_name = __python_name()
+    number = __python_number()
+    open = __open_parentheses_spaces()
+    close = __close_parentheses_spaces()
+    result = rf"(?:{open}-?(?:(?:{py_name})|(?:{number})){close})"
+    return result
+    
+
 def validate_expr(expr:str)->tuple[str, list[str], list[str]]|None:
     """
     'expr' - string with arithmetic Python expression (no function calls inside an expression)

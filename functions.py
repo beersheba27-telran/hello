@@ -26,7 +26,7 @@ def operand_pattern() -> str:
     number = __python_number()
     open = __open_parentheses_spaces()
     close = __close_parentheses_spaces()
-    result = rf"(?:{open}-?(?:(?:{py_name})|(?:{number})){close})"
+    result = rf"(?:{open}-?(?:{py_name}|{number}){close})"
     return result
     
 

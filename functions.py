@@ -1,4 +1,5 @@
 import re
+# helper functions
 def __open_parentheses_spaces()->str:
     """
     pattern for open parentheses and spaces
@@ -52,10 +53,13 @@ def expr_pattern() -> str:
     operand = operand_pattern()
     operator = operator_pattern()
     return rf"{operand}(?:{operator}{operand})*"
+#global patterns
 pattern_for_expr = re.compile(expr_pattern())
 pattern_for_operands_delim = re.compile(rf"(?<=\w){operator_pattern()}")
 pattern_for_operators_delim = re.compile(rf"(?<![\w]){operand_pattern()}")
 pattern_for_removing_spaces_parentheses = re.compile(r"[\s()]+")
+##################################################
+# Main function of the HW #16
 def validate_expr(expr:str)->tuple[str, list[str], list[str]]|None:
     """
     'expr' - string with arithmetic Python expression (no function calls inside an expression)
@@ -84,3 +88,4 @@ def validate_expr(expr:str)->tuple[str, list[str], list[str]]|None:
         operators = pattern_for_operators_delim.split(expr)
         result = (expr, operands, operators)
     return result
+######################################################

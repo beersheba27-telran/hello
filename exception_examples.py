@@ -1,17 +1,13 @@
-def division():
+MIN_AGE = 6
+MAX_AGE = 18
+def get_age() -> int|str:
     try:
-        dividend = float(input("enter dividend: "))
-        
-    except ValueError:
-        print("dividend should be a number") 
-    else:
-        try:
-            divider = float(input("enter divider: "))
-            result = dividend / divider
-            print (f"result = {result}") 
-        except ValueError:
-            print("divider should be a number")       
-        except ZeroDivisionError:
-            print("divider should not be zero")       
-
-division()
+        result = int(input("Enter age -> "))
+        if  result > MAX_AGE:
+            raise ValueError(f"age cannot be greater than {MAX_AGE}")
+        if result < MIN_AGE:
+            raise ValueError(f"age cannot be less than {MIN_AGE}")
+    except ValueError as e:
+        result = str(e)   
+    return result
+print (f"age is {get_age()}")

@@ -5,6 +5,9 @@ def f2():
 def f1():
     f2()
 def main():
-    f1()
+    try:
+        f1()
+    except ValueError:
+        print("something wrong")    
 
 main()                

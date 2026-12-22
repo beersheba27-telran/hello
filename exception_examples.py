@@ -7,7 +7,7 @@ def f1():
 def main():
     try:
         f1()
-    except IndexError:
-        print("something wrong")    
+    except Exception as e:
+        print(f"something wrong: {e}")    
 
 main()                

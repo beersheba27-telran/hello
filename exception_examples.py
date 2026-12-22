@@ -7,7 +7,7 @@ def f1():
 def main():
     try:
         f1()
-    except ValueError:
+    except IndexError:
         print("something wrong")    
 
 main()                

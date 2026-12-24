@@ -16,11 +16,11 @@ class Person:
         return result    
             
 
-p1: Person = Person(123, "Vasya", date(2000,1,1))
-p2: Person = p1
-print(p1 is p2)# True
-print(p1 == p2)# True
-p3: Person = Person(123, "Vasya", date(2000,1,1))
-print(p1 is p3)# False
-print(p1 == p3)# True
-print(p1 == 123)# False
+people: list[Person] = [
+    Person(50, "Vasya", date(2000, 1, 1)),
+    Person(100, "Sara", date(1990, 1, 20)),
+    Person(70, "David", date(1999,1,1))
+
+]
+people = sorted(people) #Error: no operator "<" implemented
+print(people[2] < people[1])

@@ -13,14 +13,18 @@ class Person:
         if type(self)is  type(other) :
             other = cast(Person, other)
             result = self.id == other.id
-        return result    
+        return result  
+    def __lt__(self, other: "Person") -> bool:
+        result = self.id < other.id
+        return result
+
             
 
 people: list[Person] = [
     Person(50, "Vasya", date(2000, 1, 1)),
     Person(100, "Sara", date(1990, 1, 20)),
-    Person(70, "David", date(1999,1,1))
+    Person(10, "David", date(1999,1,1))
 
 ]
-people = sorted(people) #Error: no operator "<" implemented
-print(people[2] < people[1])
+people.sort()
+print(people[1] < people[2])

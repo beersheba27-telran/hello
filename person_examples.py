@@ -1,19 +1,16 @@
-from dataclasses import dataclass
+from Employee import Employee
 from datetime import date
-@dataclass(order=True)
-class Person:
-    id: int
-    name: str
-    birthdate: date
-   
-
-people: list[Person] = [
-    Person(50, "Vasya", date(2000, 1, 1)),
-    Person(100, "Sara", date(1990, 1, 20)),
-    Person(10, "David", date(1999,1,1))
-
+employees: list[Employee] = [
+    Employee(id=120, name="Vasya", birthdate=date(2000,1,1),salary=1000,
+             department="QA"),
+    Employee(id=124, name="Sara", birthdate=date(1990,1,1),salary=2000,
+                department="Development"),
+    Employee(id=123, name="David", birthdate=date(1999,1,1),salary=3000,
+                 department="Audit")            
 ]
-p1 = Person(50, "Vasya", date(2000, 1, 1))
-people.sort()
-print(p1 == people[0])
-print(people)
+employees.sort()
+print(employees)
+e1 = Employee(id=123, name="David", birthdate=date(2020,1,1),salary=3000,
+                 department="Audit")
+
+

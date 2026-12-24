@@ -17,7 +17,8 @@ class Person:
     def __lt__(self, other: "Person") -> bool:
         result = self.id < other.id
         return result
-
+    def __repr__(self) -> str:
+        return f"Person(id={self.id}, name={self.name}, birthdate={self.birthdate})"
             
 
 people: list[Person] = [
@@ -26,5 +27,5 @@ people: list[Person] = [
     Person(10, "David", date(1999,1,1))
 
 ]
-people.sort()
-print(people[1] < people[2])
+people.sort(key=lambda p: p.birthdate,reverse=True)
+print(people)

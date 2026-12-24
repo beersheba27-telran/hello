@@ -1,13 +1,11 @@
+from InvalidAgeError import InvalidAgeError
 MIN_AGE = 6
 MAX_AGE = 18
 def get_age() -> int|str:
     try:
         result = int(input("Enter age -> "))
-        
-        if  result > MAX_AGE:
-            raise ValueError(f"age cannot be greater than {MAX_AGE}")
-        if result < MIN_AGE:
-            raise ValueError(f"age cannot be less than {MIN_AGE}")
+        if not MIN_AGE <= result <= MAX_AGE:
+            raise InvalidAgeError(result, min_age=MIN_AGE, max_age=MAX_AGE)
         return result
     except ValueError as e:
         result = str(e)
@@ -15,4 +13,4 @@ def get_age() -> int|str:
     finally:
         print("Logging")
 
-print (f"age is {get_age()}")
+print (f"{get_age()}")

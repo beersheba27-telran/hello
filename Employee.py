@@ -8,7 +8,7 @@ def get_age(birthdate: date)->int:
     return current.year - birthdate.year - (
         (current.month, current.day) < (birthdate.month, birthdate.day)
     )
-@dataclass
+@dataclass(frozen=True)
 class Employee(Person):
     MIN_AGE:ClassVar[int]=18
     MAX_AGE:ClassVar[int]=75

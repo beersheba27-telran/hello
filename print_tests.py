@@ -1,7 +1,7 @@
 
 from datetime import date
 from typing import Callable
-
+from dataclasses import replace
 from custom_exceptions import EmployeeAlreadyExists, EmployeeNotFoundError, InvalidAgeError
 from unittest_print import print_test, print_results, has_exception
 from Company import Company
@@ -32,6 +32,19 @@ def test_company_suit(pt: Callable[[], None])->None:
     set_company()
     pt()
     reset_company()
+    #commented code shows that frozen fields cannot be updated
+# set_company()
+# empl: Employee|None =  company.get_employee(ids[0]) 
+# if empl: empl.salary = 100000000 
+# reset_company()
+##########################################
+# Below code shows what should be done for updating object with frozen fields
+set_company()
+empl: Employee|None =  company.get_employee(ids[0]) 
+if empl: 
+    empl = replace(empl, salary=100000)
+    print_test("salay after update", 100000, empl.salary)
+reset_company() 
 test_company_suit(lambda: print_test("Total salary budget",40000, company.salary_budget()))    
 test_company_suit(lambda: print_test("Should be InvalidAgeError exception",
                             InvalidAgeError,has_exception(lambda: Employee("QA",10000,id=1,

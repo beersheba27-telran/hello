@@ -32,6 +32,7 @@ def test_company_suit(pt: Callable[[], None])->None:
     set_company()
     pt()
     reset_company()
+test_company_suit(lambda: print_test("Total salary budget",40000, company.salary_budget()))    
 test_company_suit(lambda: print_test("Should be InvalidAgeError exception",
                             InvalidAgeError,has_exception(lambda: Employee("QA",10000,id=1,
                                                       name="name", birthdate=date(2020,10,10)))  )) 
@@ -45,8 +46,8 @@ test_company_suit(lambda: print_test("Should not be any exception at removing ex
                      has_exception(lambda: company.remove_employee(ids[0])))) 
 test_company_suit(lambda: print_test(f"employees working in department {departments[0]}",
                         [empl1, empl2], sorted(company.get_employees_department(departments[0]))))
-test_company_suit(lambda: print_test(f"employees working in department 'QA'",
-                        [], sorted(company.get_employees_department('QA'))))
+test_company_suit(lambda: print_test(f"employees working in non-existing department ",
+                        [], company.get_employees_department('QA')))
 def remove_empl2()->None:
     company.remove_employee(ids[1])
     print_test("getting empl2 should return None", None, company.get_employee(ids[1]))
@@ -57,7 +58,7 @@ def remove_empl2()->None:
 test_company_suit(lambda:remove_empl2())
 test_company_suit(lambda: print_test("getting all departments", departments,
                                       sorted(company.get_departments())))
-test_company_suit(lambda: print_test("getting all employees", employees, company.get_all_employees()))
+test_company_suit(lambda: print_test("getting all employees", employees, sorted(company.get_all_employees())))
 
 
         

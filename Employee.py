@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from typing import ClassVar
 from datetime import date
 from Person import Person
+from custom_exceptions import InvalidAgeError
 def get_age(birthdate: date)->int:
     current = date.today()
     return current.year - birthdate.year - (
@@ -17,6 +18,5 @@ class Employee(Person):
       age = get_age(self.birthdate)
       print("age=", age)
       if  age < Employee.MIN_AGE or age > Employee.MAX_AGE:
-         raise ValueError(f"age ({age}) should be not less than {Employee.MIN_AGE}\
- and not greater than {Employee.MAX_AGE}")
+        raise InvalidAgeError(age, Employee.MIN_AGE, Employee.MAX_AGE)
     

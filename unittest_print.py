@@ -1,3 +1,6 @@
+from typing import Any, Callable
+
+
 __failed_count: int = 0
 __passed_count: int = 0
 __not_implemented_count: int = 0
@@ -24,4 +27,11 @@ def print_results() :
     print(f"    Total:  {__failed_count + __passed_count + __not_implemented_count}\n\
     {GREEN}Passed: {__passed_count}\n\
     {RED}Failed: {__failed_count}\n\
-    {YELLOW}Not impmlemented: {__not_implemented_count}{RESET}")    
+    {YELLOW}Not impmlemented: {__not_implemented_count}{RESET}")
+def has_exception(m: Callable[[], Any])->type[Exception]|None:
+    exception_type: type[Exception]|None = None
+    try:
+        m()
+    except Exception as e:
+        exception_type = type(e)    
+    return exception_type        

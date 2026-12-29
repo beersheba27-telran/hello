@@ -11,7 +11,7 @@ class Company:
     #Feel free to introduce additional fields and functionality providing best performance
     #All field names should have dubble uderscore prefix (__) for designating private access
     __employees: dict[int, Employee] = {}
-    __department_employees: dict[str, list[Employee]] = {}
+    __department_employees: dict[str, set[Employee]] = {}
     def add_employee(self, empl: Employee)->None:
         """
         adds new Employee object
@@ -22,7 +22,7 @@ class Company:
             raise EmployeeAlreadyExists(empl.id)
         self.__employees[empl.id] = empl
         #index dict for quick access to the employees 
-        self.__department_employees.setdefault(empl.department, list([])).append(empl)
+        self.__department_employees.setdefault(empl.department, set([])).add(empl)
     def get_employee(self,id: int) -> Employee|None:
         """
         returns employee by a given ID

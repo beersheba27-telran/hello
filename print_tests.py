@@ -2,6 +2,7 @@
 from datetime import date
 from typing import Callable
 from dataclasses import replace
+from WageEmployee import WageEmployee
 from custom_exceptions import EmployeeAlreadyExists, EmployeeNotFoundError, InvalidAgeError
 from unittest_print import print_test, print_results, has_exception
 from Company import Company
@@ -13,7 +14,7 @@ names: list[str] = ["Vasya", "Fedya", "Masha", "Sergey"]
 birthdates: list[date] = [date(2000,1,1), date(1995,10,15), date(1985,12, 24)]
 empl1 = Employee(departments[0], salaries[0], id=ids[0],
                  birthdate=birthdates[0], name=names[0])
-empl2 = Employee(departments[0], salaries[0], id=ids[1],
+empl2 = WageEmployee(departments[0], salaries[0], wage=100, hours=10,id=ids[1],
                  birthdate=birthdates[1], name=names[1])
 empl3 = Employee(departments[1], salaries[1], id=ids[2],
                  birthdate=birthdates[2], name=names[2])
@@ -45,7 +46,7 @@ if empl:
     empl = replace(empl, salary=100000)
     print_test("salay after update", 100000, empl.salary)
 reset_company() 
-test_company_suit(lambda: print_test("Total salary budget",40000, company.salary_budget()))    
+test_company_suit(lambda: print_test("Total salary budget",41000, company.salary_budget()))    
 test_company_suit(lambda: print_test("Should be InvalidAgeError exception",
                             InvalidAgeError,has_exception(lambda: Employee("QA",10000,id=1,
                                                       name="name", birthdate=date(2020,10,10)))  )) 

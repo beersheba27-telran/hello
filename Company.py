@@ -63,6 +63,6 @@ class Company:
         """
         returns total salary of all employees
         """
-        res: int = reduce(lambda b,cur: b + cur.salary,
+        res: int = reduce(lambda b,cur: b + cur.compute_salary(),
                 self.__employees.values(), 0) 
         return res

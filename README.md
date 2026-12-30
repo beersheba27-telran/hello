@@ -1,17 +1,15 @@
-# HW 18 definition
+# HW 19 definition
 
-## Custom Exceptions
-### EmployeeNotFoundError
-- extends KeyError
-- message saying about absence of Employee with a given ID
-### EmployeeAlreadyExists
+## Custom exceptions in the module custom_exceptions
+### EmployeeTypeError
+- extends TypeError
+- raised in update_salary method if it takes wage or/and hours values for update but the 'self' doesn't reffer WageEmployee
+### EmployeeAlreadyInDepartment
 - extends ValueError
-- message saying about existence of Employee with a given ID at adding a new one
-### InvalidAgeError
-- extends ValueError
-- message saying about wrong value of the age
-## Write implementation of class Company according to the comments in the module 
-## Write tests for the class Company methods in the module print_tests
+- raised in the method update_department if an employee is already in a given department for update
+## Write implementation of the methods so far returning NotImplemented. See comments for these methods in the module Company
+## Write tests for new methods of the class Company in the module print_tests
+- only for testing of the method find_employees, introduce a predicate allowing finding employees having salary for some range. Notice that a predicate may designate any condition
 
 
 

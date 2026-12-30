@@ -14,4 +14,5 @@ class InvalidAgeError(ValueError):
         if min_age > max_age: min_age, max_age = max_age, min_age
         message = f"age {age} is wrong value should be in [{min_age}, {max_age}]"
         super().__init__(message)
+ 
 

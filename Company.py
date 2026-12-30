@@ -1,4 +1,5 @@
 from functools import reduce
+from typing import Callable
 
 from Employee import Employee
 from custom_exceptions import EmployeeAlreadyExists, EmployeeNotFoundError
@@ -66,3 +67,40 @@ class Company:
         res: int = reduce(lambda b,cur: b + cur.compute_salary(),
                 self.__employees.values(), 0) 
         return res
+    def find_employees(self, predicate: Callable[[Employee], bool])->list[Employee]:
+        """
+        returns employee objects matching a given predicate or empty list if none
+        predicate - function taking Employee and returning either True or False in accordance with some condition
+        
+        """
+        return NotImplemented
+    def update_salary(self,empl_id: int,*, salary:int|None = None, wage: int|None = None,
+                       hours: int|None = None) :
+        """
+        updates properties required for the salary computation 
+        of an employee with a given ID
+        Returns nothing (mock 'return NotImplemented' should be removed with an implementation)
+        Raises EmpployeeNotFoundError if the employee doesn't exist
+        Raises EmployeeTypeError if wage and/or hours are provided, but 'self'
+        doesn't reffer an instance of the WageEmployee class (consider function 'isinstance')
+        """
+        return NotImplemented
+    def update_department(self, empl_id: int, dep: str):
+        """
+        updates department for an employee with a given ID
+        raises EmployeeNotFoundError if the employee doesn't exist
+        raises EmployeeAlreadyInDepartment if the employee already works in a given department
+        """
+        return NotImplemented
+    def get_employees_age(self, from_age: int, to_age: int)-> list[Employee]:
+        """
+        returns list of the employeee with age falling into closed range [from_age, to_age]
+        or the empty list if none
+        """
+        return NotImplemented
+    def get_employees_month(self, month: int)->list[Employee]:
+        """
+        returns list of the employees born in a given month of any year
+        or the empty list if none
+        """
+        return NotImplemented
